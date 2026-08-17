@@ -1,0 +1,25 @@
+[project]
+name = "humanoid-status-viewer"
+version = "0.1.0"
+description = "Web-based robot camera and status viewer"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.1,<4",
+    "gunicorn>=23,<24; platform_system != 'Windows'",
+    "numpy>=2,<3",
+    "opencv-python-headless>=4.10,<5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+humanoid-status-viewer = "humanoid_status_viewer.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

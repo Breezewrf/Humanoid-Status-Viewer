@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Humanoid Status Viewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Humanoid Status Viewer</h1>
+          <p>Robot camera console</p>
+        </div>
+      </div>
+      <div class="connection-state">
+        <span class="state-dot" id="server-dot"></span>
+        <span id="server-state">Connecting</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="controls" aria-label="Camera controls">
+        <section class="control-section">
+          <div class="section-heading">
+            <h2>Camera</h2>
+            <button id="refresh-button" class="icon-button" title="Refresh cameras" aria-label="Refresh cameras">&#8635;</button>
+          </div>
+          <label for="camera-select">Device</label>
+          <select id="camera-select" disabled>
+            <option value="">No camera detected</option>
+          </select>
+          <div class="device-meta" id="device-meta">Waiting for a video device</div>
+        </section>
+
+        <section class="control-section" id="format-controls">
+          <h2>Capture</h2>
+          <label for="format-select">Pixel format</label>
+          <select id="format-select" disabled></select>
+
+          <label for="resolution-select">Resolution</label>
+          <select id="resolution-select" disabled></select>
+          <div class="dimension-grid hidden" id="custom-resolution">
+            <label>Width<input id="width-input" type="number" min="1" max="16384" inputmode="numeric"></label>
+            <label>Height<input id="height-input" type="number" min="1" max="16384" inputmode="numeric"></label>
+          </div>
+
+          <label for="fps-select">Frame rate</label>
+          <select id="fps-select" disabled></select>
+          <input id="fps-input" class="hidden" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal">
+
+          <div class="range-heading">
+            <label for="quality-input">JPEG quality</label>
+            <output id="quality-output" for="quality-input">80</output>
+          </div>
+          <input id="quality-input" type="range" min="20" max="100" value="80" disabled>
+
+          <button id="apply-button" class="primary-button" disabled>Apply configuration</button>
+          <p class="form-error hidden" id="form-error" role="alert"></p>
+        </section>
+      </aside>
+
+      <section class="viewer" aria-label="Camera stream">
+        <div class="stream-frame">
+          <img id="stream-image" alt="Selected robot camera stream">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-symbol" aria-hidden="true"></div>
+            <strong>No video source</strong>
+            <span>Connect a camera or refresh the device list.</span>
+          </div>
+          <div class="stream-overlay">
+            <span class="status-pill"><i id="camera-dot"></i><span id="camera-state">Idle</span></span>
+            <span id="actual-mode">--</span>
+          </div>
+        </div>
+        <div class="telemetry">
+          <div><span>Measured FPS</span><strong id="measured-fps">--</strong></div>
+          <div><span>Frames</span><strong id="frame-count">0</strong></div>
+          <div><span>Viewers</span><strong id="subscriber-count">0</strong></div>
+          <div><span>Last frame</span><strong id="last-frame">--</strong></div>
+        </div>
+        <div class="event-line" id="event-line">Camera service ready</div>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>
