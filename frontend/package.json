@@ -1,0 +1,13 @@
+{
+  "name": "humanoid-status-viewer-frontend",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {"build": "esbuild src/main.js --bundle --minify --outfile=../humanoid_status_viewer/static/app.js && sed -i 's/[[:space:]]\\+$//' ../humanoid_status_viewer/static/app.js", "test": "node --test"},
+  "dependencies": {
+    "@msgpack/msgpack": "3.0.0",
+    "three": "0.160.1",
+    "urdf-loader": "0.12.4"
+  },
+  "devDependencies": {"esbuild": "0.25.9"}
+}

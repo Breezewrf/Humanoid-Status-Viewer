@@ -1,7 +1,8 @@
 # Humanoid Status Viewer
 
-A Flask web console for viewing cameras connected to a robot. It uses Linux
-V4L2 and OpenCV directly and does not depend on ROS.
+A single-page Chinese operations console for camera, localization and Nav2
+navigation. Operators open only `http://ROBOT_IP:5000`; the page connects to a
+restricted robot-side ROS Web Gateway on port 8765 automatically.
 
 ## Features
 
@@ -13,6 +14,11 @@ V4L2 and OpenCV directly and does not depend on ROS.
 - Reports the configuration actually accepted by the camera driver.
 - Drops old frames for slow clients and reconnects after camera read failures.
 - Handles an empty device list and USB camera hot-plugging.
+- Renders map, global/local costmaps and paths in a local Three.js scene.
+- Loads the robot URDF and drives its pose/joints from TF, standard JointState,
+  or the Agibot X2 arm/head/leg/waist HAL state topics.
+- Uses a confirm-first goal workflow: map gestures create a candidate only.
+- Ships all browser dependencies locally; robot runtime needs no npm or CDN.
 
 ## Install
 
@@ -106,3 +112,22 @@ Useful Linux diagnostics:
 v4l2-ctl --list-devices
 v4l2-ctl --device /dev/video0 --list-formats-ext
 ```
+
+## ROS navigation dashboard
+
+[`ros2_ws`](ros2_ws/README.md) contains the ROS 2 Humble messages, confirm-first
+Nav2 safety Gateway, restricted MessagePack Web Gateway and fake Nav2 server.
+The camera remains on Flask/MJPEG and is not sent through ROS WebSocket.
+
+Build the browser bundle only when changing `frontend/src`:
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
+
+The generated `humanoid_status_viewer/static/app.js` is committed and deployed
+with the Python package. Production robots do not need Node.js or internet
+access. Ports 5000 and 8765 are intended only for a trusted LAN or VPN and must
+not be exposed directly to the public internet.

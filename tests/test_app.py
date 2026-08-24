@@ -49,6 +49,17 @@ def test_camera_api_and_config():
     assert cameras.headers["Cache-Control"] == "no-store, max-age=0"
 
 
+def test_dashboard_is_chinese_and_uses_local_bundle():
+    client = create_app(FakeManager()).test_client()
+
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert "Humanoid 运维导航控制台" in response.text
+    assert 'src="/static/app.js"' in response.text
+    assert "cdn.jsdelivr.net" not in response.text
+
+
 def test_stream_response_and_missing_camera():
     client = create_app(FakeManager()).test_client()
 

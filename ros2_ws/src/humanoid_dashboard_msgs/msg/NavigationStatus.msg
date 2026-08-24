@@ -1,0 +1,20 @@
+uint8 IDLE=0
+uint8 PREVIEW=1
+uint8 ACCEPTING=2
+uint8 ACTIVE=3
+uint8 CANCELING=4
+uint8 SUCCEEDED=5
+uint8 CANCELED=6
+uint8 FAILED=7
+
+builtin_interfaces/Time stamp
+uint8 state
+string state_text
+bool preview_valid
+geometry_msgs/PoseStamped preview_goal
+float32 preview_seconds_remaining
+bool goal_active
+geometry_msgs/PoseStamped goal
+float64 remaining_distance
+float64 estimated_time_remaining
+string error
